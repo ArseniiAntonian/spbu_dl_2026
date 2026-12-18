@@ -8,15 +8,14 @@ from torch import nn
 from torchvision.datasets import FashionMNIST
 
 HERE = Path(__file__).resolve().parent
-RESULTS = HERE / "results"
 SEED = 42
 BATCH = 256
 EPOCHS = 5
 
 
-def save_table(name, rows):
-    RESULTS.mkdir(exist_ok=True)
-    with (RESULTS / name).open("w", newline="", encoding="utf-8") as file:
+def save_table(path, rows):
+    path.parent.mkdir(exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
@@ -29,7 +28,7 @@ def load_data():
         "https://fashion-mnist.s3.eu-central-1.amazonaws.com/",
     ]
     dataset = FashionMNIST(
-        HERE.parents[1] / "notebooks/data", train=True, download=True
+        HERE.parents[2] / "notebooks/data", train=True, download=True
     )
     order = torch.randperm(len(dataset), generator=torch.Generator().manual_seed(SEED))
     x = dataset.data[order].float().flatten(1) / 255

@@ -7,7 +7,7 @@ import pandas as pd
 import torch
 from torch import nn
 
-from optimizers import AdamW
+from task3_optimizers.optimizers import AdamW
 
 SEED = 42
 BATCH = 512

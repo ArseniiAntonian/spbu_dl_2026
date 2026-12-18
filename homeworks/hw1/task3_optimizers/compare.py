@@ -3,8 +3,10 @@
 import torch
 from torch import nn
 
-from fashion import load_data, make_model, save_table, train
-from optimizers import Adagrad, Adam, AdamW, Momentum
+from common.fashion import load_data, make_model, save_table, train
+
+from . import RESULTS
+from .optimizers import Adagrad, Adam, AdamW, Momentum
 
 
 def histogram(model, name):
@@ -36,8 +38,8 @@ def main():
             dict(optimizer=cls.__name__, lr=optimizer.lr, **row) for row in history
         )
         weights.extend(histogram(model, cls.__name__))
-    save_table("optimizers.csv", metrics)
-    save_table("weights.csv", weights)
+    save_table(RESULTS / "optimizers.csv", metrics)
+    save_table(RESULTS / "weights.csv", weights)
 
 
 if __name__ == "__main__":

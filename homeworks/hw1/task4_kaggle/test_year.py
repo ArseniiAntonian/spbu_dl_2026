@@ -5,7 +5,7 @@ from pathlib import Path
 import pandas as pd
 import torch
 
-from year import load_tables, run
+from .year import load_tables, run
 
 
 class TestYear(unittest.TestCase):

@@ -3,7 +3,9 @@
 import torch
 from torch import nn
 
-from fashion import BATCH, load_data, make_model, save_table, train
+from common.fashion import BATCH, load_data, make_model, save_table, train
+
+from . import RESULTS
 
 
 def inspect_layers(model, x, y):
@@ -36,8 +38,8 @@ def main():
             history = train(model, optimizer, data)
             metrics.extend({**config, **row} for row in history)
             print(activation, init, history[-1], flush=True)
-    save_table("layers.csv", layers)
-    save_table("sgd.csv", metrics)
+    save_table(RESULTS / "layers.csv", layers)
+    save_table(RESULTS / "sgd.csv", metrics)
 
 
 if __name__ == "__main__":

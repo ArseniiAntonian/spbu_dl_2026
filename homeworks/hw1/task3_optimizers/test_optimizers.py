@@ -2,7 +2,7 @@ import unittest
 
 import torch
 
-from optimizers import Adagrad, Adam, AdamW, Momentum
+from .optimizers import Adagrad, Adam, AdamW, Momentum
 
 
 class TestOptimizers(unittest.TestCase):
