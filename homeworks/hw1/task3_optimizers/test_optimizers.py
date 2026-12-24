@@ -24,7 +24,7 @@ class TestOptimizers(unittest.TestCase):
                     for i in range(2):
                         self.assertIsNone(a[i].grad)
                         if i == 1 and step % 2:
-                            continue  # второй параметр получает градиент не всегда
+                            continue
                         g = torch.tensor(
                             [(-1.0) ** step, step / 3], dtype=torch.float64
                         )

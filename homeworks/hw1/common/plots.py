@@ -1,5 +1,3 @@
-"""Общее оформление графиков для заданий 1 и 3."""
-
 import matplotlib.pyplot as plt
 
 plt.switch_backend("Agg")

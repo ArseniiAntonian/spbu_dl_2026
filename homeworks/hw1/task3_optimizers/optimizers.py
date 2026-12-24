@@ -1,5 +1,3 @@
-"""Задание 3. Оптимизаторы для плотных градиентов, одна группа параметров."""
-
 import torch
 
 
@@ -53,7 +51,7 @@ class Adam(Optimizer):
         self.steps = [0] * len(self.params)
 
     def decay(self, p):
-        pass  # В обычном Adam здесь нет отдельного шага регуляризации.
+        pass
 
     @torch.no_grad()
     def step(self):
@@ -66,7 +64,6 @@ class Adam(Optimizer):
             t = self.steps[i]
             self.m[i].mul_(self.beta1).add_(g, alpha=1 - self.beta1)
             self.v[i].mul_(self.beta2).addcmul_(g, g, value=1 - self.beta2)
-            # Убираем смещение к нулю на первых итерациях.
             m_hat = self.m[i] / (1 - self.beta1**t)
             v_hat = self.v[i] / (1 - self.beta2**t)
             p.addcdiv_(m_hat, v_hat.sqrt() + self.eps, value=-self.lr)
@@ -80,5 +77,4 @@ class AdamW(Adam):
         self.weight_decay = weight_decay
 
     def decay(self, p):
-        # Уменьшаем сам параметр. Градиент и моменты не меняем.
         p.mul_(1 - self.lr * self.weight_decay)

@@ -1,5 +1,3 @@
-"""Задание 4. Регрессия года песни на данных соревнования."""
-
 import argparse
 from pathlib import Path
 
@@ -31,7 +29,6 @@ def load_tables(folder, target=None, id_col=None):
     if not sample[id_col].is_unique or len(test) != len(sample):
         raise ValueError("Проверьте размер шаблона и уникальность идентификаторов.")
     if id_col in test:
-        # Порядок в шаблоне может отличаться от порядка в test.
         if not test[id_col].is_unique:
             raise ValueError("Повторяющийся идентификатор в test.")
         test = test.set_index(id_col).loc[sample[id_col]]
@@ -50,7 +47,6 @@ def load_tables(folder, target=None, id_col=None):
 def fit_predict(x, y, other, optimizer_class, epochs, metric, y_val=None):
     torch.manual_seed(SEED)
     rng = torch.Generator().manual_seed(SEED)
-    # Статистики только той части, на которой в этом запуске учим сеть.
     mean = x.mean(0)
     std = x.std(0, correction=0).clamp_min(1e-6)
     x = ((x - mean) / std).clamp(-5, 5)
@@ -110,7 +106,6 @@ def run(folder, epochs=20, metric="rmse", target=None, id_col=None):
             best_epoch = best["epoch"]
     pd.DataFrame(history).to_csv(folder / "year_history.csv", index=False)
 
-    # Одну сеть заново учим на всём train. Модели не усредняем.
     predictions, _ = fit_predict(x, y, x_test, AdamW, best_epoch, metric)
     if not torch.isfinite(predictions).all():
         raise ValueError("Обучение разошлось.")
@@ -119,7 +114,9 @@ def run(folder, epochs=20, metric="rmse", target=None, id_col=None):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description="Задание 4. Регрессия года песни на данных соревнования."
+    )
     parser.add_argument("folder", type=Path)
     parser.add_argument("--target")
     parser.add_argument("--id-col")

@@ -1,11 +1,7 @@
-"""Задание 2. Скалярный граф вычислений без torch.autograd и torch.nn."""
-
-
 class Node:
     def __init__(self, data, parents=()):
         self.data = float(data)
         self.grad = 0.0
-        # Каждое ребро хранит входной узел и локальную производную по нему.
         self.parents = parents
 
     def __repr__(self):
@@ -29,7 +25,6 @@ class Node:
         return Node(max(0, self.data), ((self, float(self.data > 0)),))
 
     def backward(self):
-        """Считаем градиенты заново, обходя граф от результата к входам."""
         order = []
         visited = set()
 
@@ -47,5 +42,4 @@ class Node:
         self.grad = 1.0
         for node in reversed(order):
             for parent, derivative in node.parents:
-                # Один вход может влиять на результат по нескольким путям.
                 parent.grad += node.grad * derivative

@@ -1,5 +1,3 @@
-"""Общие условия экспериментов с FashionMNIST (задания 1 и 3)."""
-
 import csv
 from pathlib import Path
 
@@ -22,7 +20,6 @@ def save_table(path, rows):
 
 
 def load_data():
-    # torchvision проверяет контрольные суммы архивов. Тест оставляем нетронутым.
     FashionMNIST.mirrors = [
         "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist/master/data/fashion/",
         "https://fashion-mnist.s3.eu-central-1.amazonaws.com/",
@@ -55,7 +52,7 @@ class BaseNetwork(nn.Module):
         for layer in self.layers:
             x = layer(x)
             if outputs is not None:
-                x.retain_grad()  # нужен dL/dx и для промежуточных тензоров
+                x.retain_grad()
                 outputs.append(x)
         return x
 
@@ -82,7 +79,6 @@ def make_model(activation="ReLU", init="He"):
 
 def train(model, optimizer, data, epochs=EPOCHS):
     x, y, x_val, y_val = data
-    # Генератор не зависит от того, сколько случайных чисел ушло на веса.
     rng = torch.Generator().manual_seed(SEED)
     loss_fn = nn.CrossEntropyLoss()
     history = []
@@ -96,7 +92,6 @@ def train(model, optimizer, data, epochs=EPOCHS):
             if not torch.isfinite(loss):
                 raise FloatingPointError(f"Ошибка стала нечисловой на эпохе {epoch}")
             loss.backward()
-            # Глобальная L2-норма до обновления, без клиппинга.
             norms.append(
                 torch.stack([p.grad.norm() for p in model.parameters()]).norm()
             )
