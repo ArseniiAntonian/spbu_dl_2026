@@ -1,0 +1,431 @@
+{
+  "checkpoints": [
+    "outputs/v2_tail/best.pt",
+    "outputs/v2_pseudo/best.pt"
+  ],
+  "blend": null,
+  "flip_tta": true,
+  "dino_inference_sizes": [
+    280,
+    392
+  ],
+  "thresholds": {
+    "3": {
+      "pixel": 0.54,
+      "presence": 0.7,
+      "confidence": "presence",
+      "calibration_positive_pairs": 40
+    },
+    "4": {
+      "pixel": 0.42,
+      "presence": 0.7,
+      "confidence": "presence",
+      "calibration_positive_pairs": 107
+    },
+    "5": {
+      "pixel": 0.67,
+      "presence": 0.44,
+      "confidence": "presence",
+      "calibration_positive_pairs": 54
+    },
+    "8": {
+      "pixel": 0.48,
+      "presence": 0.7,
+      "confidence": "presence",
+      "calibration_positive_pairs": 3
+    },
+    "9": {
+      "pixel": 0.42,
+      "presence": 0.77,
+      "confidence": "presence",
+      "calibration_positive_pairs": 53
+    },
+    "10": {
+      "pixel": 0.54,
+      "presence": 0.84,
+      "confidence": "pixels",
+      "calibration_positive_pairs": 40
+    },
+    "11": {
+      "pixel": 0.48,
+      "presence": 0.7,
+      "confidence": "presence",
+      "calibration_positive_pairs": 0
+    },
+    "12": {
+      "pixel": 0.36,
+      "presence": 0.77,
+      "confidence": "pixels",
+      "calibration_positive_pairs": 46
+    },
+    "13": {
+      "pixel": 0.48,
+      "presence": 0.84,
+      "confidence": "pixels",
+      "calibration_positive_pairs": 43
+    },
+    "15": {
+      "pixel": 0.48,
+      "presence": 0.62,
+      "confidence": "presence",
+      "calibration_positive_pairs": 257
+    },
+    "16": {
+      "pixel": 0.48,
+      "presence": 0.9,
+      "confidence": "pixels",
+      "calibration_positive_pairs": 45
+    },
+    "17": {
+      "pixel": 0.67,
+      "presence": 0.54,
+      "confidence": "presence",
+      "calibration_positive_pairs": 18
+    }
+  },
+  "calibration_estimated_dice": 0.9303747437665821,
+  "fit_sample": {
+    "images": 512,
+    "dice": 0.9240220157955122,
+    "empty_baseline": 0.8684895833333334,
+    "positive_dice": 0.4494941399104295,
+    "by_style": {
+      "expressionism": 0.9496733951484488,
+      "impressionism": 0.8976875242115425,
+      "post_impressionism": 0.9241856857412657,
+      "realism": 0.9219235422062997
+    },
+    "by_class": {
+      "3": {
+        "name": "bird",
+        "dice": 0.9165097811806348,
+        "positive_dice": 0.18506015928970135,
+        "positive_pairs": 50,
+        "predicted_pairs": 16,
+        "matched_positive_pairs": 14
+      },
+      "4": {
+        "name": "boat",
+        "dice": 0.8931765268249546,
+        "positive_dice": 0.4615248097330917,
+        "positive_pairs": 96,
+        "predicted_pairs": 74,
+        "matched_positive_pairs": 71
+      },
+      "5": {
+        "name": "bottle",
+        "dice": 0.8616331865271009,
+        "positive_dice": 0.1336340987088892,
+        "positive_pairs": 76,
+        "predicted_pairs": 21,
+        "matched_positive_pairs": 16
+      },
+      "8": {
+        "name": "cat",
+        "dice": 0.986328125,
+        "positive_dice": 0.0,
+        "positive_pairs": 7,
+        "predicted_pairs": 0,
+        "matched_positive_pairs": 0
+      },
+      "9": {
+        "name": "chair",
+        "dice": 0.8902202421243899,
+        "positive_dice": 0.1217619369951205,
+        "positive_pairs": 64,
+        "predicted_pairs": 12,
+        "matched_positive_pairs": 12
+      },
+      "10": {
+        "name": "cow",
+        "dice": 0.96863996337559,
+        "positive_dice": 0.23541244039533832,
+        "positive_pairs": 21,
+        "predicted_pairs": 6,
+        "matched_positive_pairs": 6
+      },
+      "11": {
+        "name": "dining table",
+        "dice": 1.0,
+        "positive_dice": null,
+        "positive_pairs": 0,
+        "predicted_pairs": 0,
+        "matched_positive_pairs": 0
+      },
+      "12": {
+        "name": "dog",
+        "dice": 0.9174709607530527,
+        "positive_dice": 0.2730579982511664,
+        "positive_pairs": 54,
+        "predicted_pairs": 22,
+        "matched_positive_pairs": 19
+      },
+      "13": {
+        "name": "horse",
+        "dice": 0.9335089463395603,
+        "positive_dice": 0.2599256636055417,
+        "positive_pairs": 46,
+        "predicted_pairs": 16,
+        "matched_positive_pairs": 16
+      },
+      "15": {
+        "name": "person",
+        "dice": 0.7653856702200806,
+        "positive_dice": 0.69555469356899,
+        "positive_pairs": 365,
+        "predicted_pairs": 329,
+        "matched_positive_pairs": 320
+      },
+      "16": {
+        "name": "potted plant",
+        "dice": 0.9718231092898859,
+        "positive_dice": 0.19852399757897768,
+        "positive_pairs": 18,
+        "predicted_pairs": 5,
+        "matched_positive_pairs": 5
+      },
+      "17": {
+        "name": "sheep",
+        "dice": 0.9835676779108964,
+        "positive_dice": 0.23515009912535711,
+        "positive_pairs": 11,
+        "predicted_pairs": 3,
+        "matched_positive_pairs": 3
+      }
+    }
+  },
+  "calibration": {
+    "images": 556,
+    "dice": 0.9296612762795636,
+    "empty_baseline": 0.8935851318944844,
+    "positive_dice": 0.3770423032919001,
+    "by_style": {
+      "expressionism": 0.9168519946447128,
+      "impressionism": 0.9524070578135595,
+      "post_impressionism": 0.9188943250779535,
+      "realism": 0.9052768602131437
+    },
+    "by_class": {
+      "3": {
+        "name": "bird",
+        "dice": 0.944714871253862,
+        "positive_dice": 0.25653671042868115,
+        "positive_pairs": 40,
+        "predicted_pairs": 14,
+        "matched_positive_pairs": 13
+      },
+      "4": {
+        "name": "boat",
+        "dice": 0.8379026172875395,
+        "positive_dice": 0.2511575253445979,
+        "positive_pairs": 107,
+        "predicted_pairs": 56,
+        "matched_positive_pairs": 46
+      },
+      "5": {
+        "name": "bottle",
+        "dice": 0.9007345328420534,
+        "positive_dice": 0.11738621138244361,
+        "positive_pairs": 58,
+        "predicted_pairs": 14,
+        "matched_positive_pairs": 10
+      },
+      "8": {
+        "name": "cat",
+        "dice": 0.9946043165467626,
+        "positive_dice": 0.0,
+        "positive_pairs": 3,
+        "predicted_pairs": 0,
+        "matched_positive_pairs": 0
+      },
+      "9": {
+        "name": "chair",
+        "dice": 0.9088500039544548,
+        "positive_dice": 0.06265287167314852,
+        "positive_pairs": 53,
+        "predicted_pairs": 6,
+        "matched_positive_pairs": 5
+      },
+      "10": {
+        "name": "cow",
+        "dice": 0.9607422893500822,
+        "positive_dice": 0.4793178219661388,
+        "positive_pairs": 40,
+        "predicted_pairs": 25,
+        "matched_positive_pairs": 24
+      },
+      "11": {
+        "name": "dining table",
+        "dice": 1.0,
+        "positive_dice": null,
+        "positive_pairs": 0,
+        "predicted_pairs": 0,
+        "matched_positive_pairs": 0
+      },
+      "12": {
+        "name": "dog",
+        "dice": 0.9298567239205268,
+        "positive_dice": 0.17392040216984792,
+        "positive_pairs": 46,
+        "predicted_pairs": 12,
+        "matched_positive_pairs": 11
+      },
+      "13": {
+        "name": "horse",
+        "dice": 0.9505350385009153,
+        "positive_dice": 0.3836623582909088,
+        "positive_pairs": 43,
+        "predicted_pairs": 20,
+        "matched_positive_pairs": 19
+      },
+      "15": {
+        "name": "person",
+        "dice": 0.8223237615095461,
+        "positive_dice": 0.646739343966177,
+        "positive_pairs": 257,
+        "predicted_pairs": 209,
+        "matched_positive_pairs": 201
+      },
+      "16": {
+        "name": "potted plant",
+        "dice": 0.9275384616368064,
+        "positive_dice": 0.10469743711254098,
+        "positive_pairs": 45,
+        "predicted_pairs": 7,
+        "matched_positive_pairs": 7
+      },
+      "17": {
+        "name": "sheep",
+        "dice": 0.9781326985522153,
+        "positive_dice": 0.32454335527954237,
+        "positive_pairs": 18,
+        "predicted_pairs": 8,
+        "matched_positive_pairs": 8
+      }
+    }
+  },
+  "evaluation": {
+    "images": 557,
+    "dice": 0.9096878138003522,
+    "empty_baseline": 0.8514362657091562,
+    "positive_dice": 0.425330662076087,
+    "by_style": {
+      "expressionism": 0.9446663054714189,
+      "impressionism": 0.8896671022564304,
+      "post_impressionism": 0.9064529939543381,
+      "realism": 0.8906117951547476
+    },
+    "by_class": {
+      "3": {
+        "name": "bird",
+        "dice": 0.9143356995107196,
+        "positive_dice": 0.4092565490198754,
+        "positive_pairs": 74,
+        "predicted_pairs": 39,
+        "matched_positive_pairs": 35
+      },
+      "4": {
+        "name": "boat",
+        "dice": 0.8251951689340851,
+        "positive_dice": 0.19144875306447345,
+        "positive_pairs": 113,
+        "predicted_pairs": 37,
+        "matched_positive_pairs": 31
+      },
+      "5": {
+        "name": "bottle",
+        "dice": 0.7778352779507761,
+        "positive_dice": 0.07229882670767462,
+        "positive_pairs": 128,
+        "predicted_pairs": 28,
+        "matched_positive_pairs": 23
+      },
+      "8": {
+        "name": "cat",
+        "dice": 0.9946140035906643,
+        "positive_dice": 0.0,
+        "positive_pairs": 3,
+        "predicted_pairs": 0,
+        "matched_positive_pairs": 0
+      },
+      "9": {
+        "name": "chair",
+        "dice": 0.8389966787360185,
+        "positive_dice": 0.09511377608124712,
+        "positive_pairs": 98,
+        "predicted_pairs": 17,
+        "matched_positive_pairs": 16
+      },
+      "10": {
+        "name": "cow",
+        "dice": 0.9674499044945908,
+        "positive_dice": 0.04831093352706139,
+        "positive_pairs": 18,
+        "predicted_pairs": 2,
+        "matched_positive_pairs": 1
+      },
+      "11": {
+        "name": "dining table",
+        "dice": 1.0,
+        "positive_dice": null,
+        "positive_pairs": 0,
+        "predicted_pairs": 0,
+        "matched_positive_pairs": 0
+      },
+      "12": {
+        "name": "dog",
+        "dice": 0.8812201740384386,
+        "positive_dice": 0.05564691216536547,
+        "positive_pairs": 69,
+        "predicted_pairs": 6,
+        "matched_positive_pairs": 5
+      },
+      "13": {
+        "name": "horse",
+        "dice": 0.9522006090098838,
+        "positive_dice": 0.2056690070485567,
+        "positive_pairs": 31,
+        "predicted_pairs": 11,
+        "matched_positive_pairs": 9
+      },
+      "15": {
+        "name": "person",
+        "dice": 0.8221050787717021,
+        "positive_dice": 0.7936315850138341,
+        "positive_pairs": 422,
+        "predicted_pairs": 411,
+        "matched_positive_pairs": 399
+      },
+      "16": {
+        "name": "potted plant",
+        "dice": 0.9527618545508076,
+        "positive_dice": 0.15627843282665924,
+        "positive_pairs": 30,
+        "predicted_pairs": 7,
+        "matched_positive_pairs": 6
+      },
+      "17": {
+        "name": "sheep",
+        "dice": 0.9895393160165405,
+        "positive_dice": 0.1676284316018747,
+        "positive_pairs": 7,
+        "predicted_pairs": 2,
+        "matched_positive_pairs": 2
+      }
+    }
+  },
+  "test_nonempty_masks": {
+    "3": 48,
+    "4": 51,
+    "5": 83,
+    "8": 0,
+    "9": 55,
+    "10": 51,
+    "11": 0,
+    "12": 173,
+    "13": 95,
+    "15": 430,
+    "16": 18,
+    "17": 38
+  }
+}
